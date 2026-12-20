@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gatehouse | Sign in</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <aside class="brand" aria-hidden="true">
+      <p class="brand-name">Gatehouse</p>
+      <p class="brand-line">Your account, behind a good lock.</p>
+    </aside>
+
+    <section class="panel">
+      <div id="view-loading" class="loading">Checking your session…</div>
+
+      <div id="view-auth" hidden>
+        <div class="tabs" role="tablist" aria-label="Account">
+          <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="login-form">Sign in</button>
+          <button type="button" role="tab" id="tab-register" aria-selected="false" aria-controls="register-form">Create account</button>
+        </div>
+
+        <form id="login-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+          <h1>Welcome back</h1>
+          <div class="field">
+            <label for="login-username">Username</label>
+            <input id="login-username" name="username" type="text" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="pw">
+              <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+              <button type="button" class="reveal" data-target="login-password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <p class="msg" id="login-msg" role="alert" aria-live="polite"></p>
+          <button type="submit" class="primary" id="login-submit">Sign in</button>
+        </form>
+
+        <form id="register-form" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+          <h1>Create your account</h1>
+          <div class="field">
+            <label for="reg-username">Username</label>
+            <input id="reg-username" name="username" type="text" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false" required>
+            <p class="hint">3 to 20 characters: letters, numbers, underscore.</p>
+          </div>
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <div class="pw">
+              <input id="reg-password" name="password" type="password" autocomplete="new-password" maxlength="128" required aria-describedby="rules">
+              <button type="button" class="reveal" data-target="reg-password" aria-pressed="false">Show</button>
+            </div>
+            <div class="meter" aria-hidden="true"><span id="meter-bar"></span></div>
+            <ul class="rules" id="rules"></ul>
+          </div>
+          <div class="field">
+            <label for="reg-confirm">Confirm password</label>
+            <div class="pw">
+              <input id="reg-confirm" name="confirm" type="password" autocomplete="new-password" maxlength="128" required>
+              <button type="button" class="reveal" data-target="reg-confirm" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <p class="msg" id="register-msg" role="alert" aria-live="polite"></p>
+          <button type="submit" class="primary" id="register-submit">Create account</button>
+        </form>
+      </div>
+
+      <div id="view-home" hidden>
+        <h1>You're signed in</h1>
+        <p class="lead">Signed in as <strong id="home-name"></strong>.</p>
+        <p class="lead">Member since <span id="home-since"></span>.</p>
+        <button type="button" class="primary" id="logout-btn">Sign out</button>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
